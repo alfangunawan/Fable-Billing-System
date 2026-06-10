@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/**/*.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+
+@theme {
+    --color-bone: #f2efe6;
+    --color-paper: #fbfaf6;
+    --color-ink: #141310;
+    --color-ash: #6b675c;
+    --color-acid: #c5f03c;
+    --color-acid-dark: #9ec522;
+    --color-signal: #ff5c38;
+    --color-azure: #3f7dff;
+    --color-lilac: #c9b8ff;
+
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --shadow-brutal-sm: 2px 2px 0 0 var(--color-ink);
+    --shadow-brutal: 4px 4px 0 0 var(--color-ink);
+    --shadow-brutal-lg: 8px 8px 0 0 var(--color-ink);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-display);
+        background: var(--color-bone);
+        color: var(--color-ink);
+    }
+
+    ::selection {
+        background: var(--color-acid);
+        color: var(--color-ink);
+    }
+}
+
+@layer components {
+    .card {
+        @apply border-2 border-ink bg-paper shadow-brutal;
+    }
+
+    .card-flat {
+        @apply border-2 border-ink bg-paper;
+    }
+
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 border-2 border-ink bg-paper px-4 py-2 font-bold uppercase tracking-wide shadow-brutal-sm transition-all duration-100 select-none;
+    }
+
+    .btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 0 var(--color-ink);
+    }
+
+    .btn:disabled {
+        @apply cursor-not-allowed opacity-50;
+        transform: none;
+        box-shadow: var(--shadow-brutal-sm);
+    }
+
+    .btn-acid {
+        @apply bg-acid;
+    }
+
+    .btn-ink {
+        @apply bg-ink text-paper;
+    }
+
+    .btn-signal {
+        @apply bg-signal text-paper;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1 text-sm;
+    }
+
+    .input {
+        @apply w-full border-2 border-ink bg-white px-3 py-2 font-mono text-sm placeholder:text-ash focus:outline-2 focus:outline-offset-2 focus:outline-azure;
+    }
+
+    .label {
+        @apply mb-1 block font-mono text-xs font-bold tracking-widest uppercase;
+    }
+
+    .badge {
+        @apply inline-block border-2 border-ink px-2 py-0.5 font-mono text-xs font-bold uppercase;
+    }
+
+    .table-brutal {
+        @apply w-full border-2 border-ink bg-paper text-left text-sm;
+    }
+
+    .table-brutal thead {
+        @apply border-b-2 border-ink bg-ink font-mono text-xs tracking-widest text-paper uppercase;
+    }
+
+    .table-brutal th {
+        @apply px-4 py-3;
+    }
+
+    .table-brutal td {
+        @apply border-b-2 border-ink/10 px-4 py-3;
+    }
+
+    .table-brutal tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 border-2 border-transparent px-3 py-2 font-bold uppercase tracking-wide;
+    }
+
+    .nav-link:hover {
+        @apply border-ink bg-paper shadow-brutal-sm;
+    }
+
+    .nav-link-active {
+        @apply border-ink bg-acid shadow-brutal-sm;
+    }
+
+    .marquee-border {
+        @apply border-y-2 border-ink bg-ink py-1 font-mono text-xs tracking-widest text-acid uppercase;
+    }
+}
